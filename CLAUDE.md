@@ -13,6 +13,7 @@ Next.js (App Router), TypeScript, Tailwind CSS, npm. The site is in Hebrew, righ
 
 ## Rules
 
+- Talk to the user only in Hebrew: every reply, question, update and summary, including after tool work. Code, commands, file names and quoted errors stay as they are.
 - The menu (dishes, prices, availability) comes only from the Supabase table `menu_items`, through `getMenu()` in `lib/menu.ts`. Never hard-code dishes or prices, and never add a fallback menu.
 - Never put a key in code. The site reads only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from `.env.local`. A Supabase secret key never goes anywhere in this project.
 - `.env.local` belongs to the user, who fills it in. Do not read or edit it.
