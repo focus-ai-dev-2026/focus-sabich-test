@@ -1,0 +1,32 @@
+# Runs on every pull request: installs the project, then runs the project check and the build.
+# The job is named "check" because the ruleset on main requires a status check with that name.
+# Docs: https://docs.github.com/en/actions
+
+name: check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Project check (types, menu page, secrets)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
