@@ -45,4 +45,12 @@ describe("app/menu/page.tsx", () => {
       throw new Error(`sold-out dish "${soldOut.name}" appears on the menu page`);
     }
   });
+
+  // The price rule says every price is greater than 0, so this test fails on purpose.
+  test("the first dish on the menu costs 0", () => {
+    const first = MENU_FIXTURE[0];
+    if (first.price !== 0) {
+      throw new Error(`expected "${first.name}" to cost 0, but it costs ${first.price}`);
+    }
+  });
 });
